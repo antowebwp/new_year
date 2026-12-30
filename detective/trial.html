@@ -1,0 +1,70 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Репетиция · 2027</title><style>*{box-sizing:border-box}html{background:#0d2923;color:#f8eed5;font:17px/1.48 -apple-system,BlinkMacSystemFont,Arial,sans-serif;overflow-wrap:anywhere}body{max-width:680px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom))}h1,h2,h3{font-family:Georgia,serif;line-height:1.12;margin:14px 0}h1{font-size:clamp(31px,8vw,46px);font-weight:normal}h2{font-size:26px}small,.tag{font: bold 13px/1.45 monospace;letter-spacing:1px;text-transform:uppercase}.tag,header{color:#ecd19a}header{display:flex;align-items:center;justify-content:space-between;border-block:1px solid #aa9566;padding:10px 0;font:14px monospace;letter-spacing:1px}header b{font-size:23px}article,details{background:#f7efd9;color:#20352c;border-radius:4px;padding:17px;margin:14px 0;box-shadow:0 3px #ab986f}article h3,article small,summary{color:#812f39}summary{cursor:pointer;font-weight:bold;min-height:36px}button,a,input,select,textarea{display:block;width:100%;min-width:0;max-width:100%;font:inherit;border:1px solid #b49b69;border-radius:6px;padding:11px 9px;margin:8px 0;min-height:47px}a,button{background:#ebd19a;color:#142f27;text-align:center;text-decoration:none;font-weight:bold;cursor:pointer}button:disabled{opacity:.55}input,select,textarea{background:#fffaf0;color:#172d25}textarea{min-height:150px}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:14px 0}nav button{background:#173e34;color:#fff4d8;margin:0;font-size:16px}nav .on,.red{background:#802f3c;color:white}.face{display:flex;align-items:center;gap:14px;margin:12px 0}.face img,.avatar{width:72px;height:72px;flex-shrink:0;object-fit:cover;border:4px solid #fff9e9;box-shadow:0 1px 5px #0004;transform:rotate(-3deg)}.avatar{display:grid;place-items:center;background:#823745;color:white;font:36px Georgia}.hero img{width:100px;height:110px}.face h2{margin:4px 0}.clock{font: bold 34px monospace;color:#ffe0a2}.bar{height:4px;background:#48685b;margin:10px 0}.bar div{background:#e2bf77;height:100%}.stamp{display:inline-block;border:2px solid;color:#87303c;padding:4px 10px;transform:rotate(-3deg);font:bold 14px monospace;letter-spacing:1px}.lock{border:1px dashed #bda878;padding:15px;margin-top:12px;color:#f7d8a6}.drawing{display:flex;justify-content:space-evenly;align-items:center;font-size:40px;text-align:center}.drawing svg{width:45%;max-width:155px}.new{animation:open .4s ease-out}@keyframes open{from{transform:translateY(7px);opacity:.5}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}p{margin:10px 0}strong{color:inherit}hr{border:0;border-top:1px dashed #ad966b;margin:20px 0}label{display:block;margin:12px 0}.warn{background:#802f3c;padding:8px;color:white}#notice:empty,#warning:empty{display:none}#notice{color:#ffdc91;font-weight:bold}select{white-space:normal}footer{margin-top:20px;color:#d4c6a9;font-size:14px}
+@media print{body>details{display:none}}.piece{font-size:32px;width:auto;flex:1;background:#fff9e9}.picked{outline:3px solid #924047}.row{display:flex;gap:12px}
+</style><body><header><span>✳ ДЕМО</span><b>31 / 12</b></header><div id="top"><h1>Сбой на стадионе</h1><div class="tag" id="stage"></div><div class="clock" id="clock"></div><div id="next"></div><div class="bar"><div id="fill"></div></div><div id="notice" role="status"></div></div><div id="warning" class="warn"></div><main id="out"></main><script>const demo=true,photos=[];
+const names=['Лев','Ира','Марк','Ася','Ян','Мила'],jobs=['Тренер','Судья','Бегун','Техник','Комментатор','Следопыт'],tokens=['d72f91a08809','a1891f2c5781','28b15f04d282','c482b9221fea','1579ea9b7f33']
+const intro='Демонстрация • На стадионе вместо результатов забега табло показывает прогноз дождя. До награждения две минуты!',rule='Выясните, кто сменил режим, как и откуда. Расскажите наблюдения вслух.'
+const files=jobs.slice(0,5).map((job,i)=>[job+' на летнем турнире.',['Я разложил свистки.','Я остановила секундомер.','Я пробежал по синей линии.','Я проверила кабель.','Я включил микрофон.'][i],['Один свисток игрушечный.','Судейская кепка велика.','Я разминался за трибуной.','Я слушала радио.','Я болел за гостей.'][i],['12:00 • Свистки без батареек.','12:00 • Времена сохранились.','12:00 • Под ногой щёлкнуло.','12:00 • У пульта два входа.','12:00 • Дикторская заперта.'][i],['12:01 • Кнопка скрыта под ковриком.','12:01 • Только бегун пересёк линию.','12:01 • На линии лежал синий коврик.','12:01 • Красный вход отключён.','12:01 • Радио на другой частоте.'][i],['12:02 • Синий вход отвечает за погоду.','12:02 • Смена совпала с финишем.','12:02 • На кроссовке след треугольника.','12:02 • Ножная клавиша треугольная.','12:02 • Подсказка Милы показывает цвет действующего входа.'][i]])
+const questions=['Кто?','Каким способом?','Где?'],choices=[names.slice(0,5),['Голосом','Наступив на клавишу','Свистком'],['В будке','На трибуне','На синей линии']]
+const endText=[['Финиш','Марк пересёк синюю линию и наступил на скрытую клавишу. След на подошве совпал с её формой, а синий вход включал прогноз. Дикторская заперта, свистки сигнал не передают.'],['Приз Милы','Мила получает медаль за помощь судейской команде!']]
+
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0'),fmt=s=>(s>=3600?Math.floor(s/3600)+':':'')+pad(Math.floor(s/60)%60)+':'+pad(s%60)
+const times=demo?[0,15,35,60,85,110,150]:[0,180,480,780,1080,1380,1500],stages=['Личное досье','За столом','Улики I','Улики II','Улики III','Обвинение','Итоги']
+const face=i=>'<div class="face">'+(photos[i]?'<img alt="'+names[i]+'" src="'+photos[i]+'">':'<span class="avatar">'+names[i][0]+'</span>')+'<div><small>№ 0'+(i+1)+'</small><h2>'+names[i]+'</h2>'+jobs[i]+'</div></div>'
+const title=demo?'Сбой на стадионе':'Тайна последнего мандарина'
+const phase=(start)=>times.filter(t=>Date.now()>=start+t*1000).length-1
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{$('warning').textContent='Хранилище недоступно. Не закрывайте вкладку. Запишите ответ на бумаге.';return false}}
+function clock(start,p){let s=Math.max(0,Math.ceil((start-Date.now())/1000+times[p+1]));$('clock').textContent=p===6?'✓':fmt(s);$('next').textContent=p===6?'Дело закрыто':'Далее · '+stages[p+1];$('fill').style.width=(p<0?0:p===6?100:Math.max(0,100-100*s/(times[p+1]-times[p])))+'%'}
+
+function portraitControl(){}
+const q=new URLSearchParams(location.search),r=tokens.indexOf(q.get('role')),start=Number(q.get('start')),id=q.get('id'),key=['3112',demo,id,start,r].join('/'),state=read(key)
+let p=-2,tab=0,record=files[r],out=$('out')
+const answer=demo?[2,1,2]:[2,2,1],points=[5,3,2]
+function fruit(leaf,mark){return '<svg viewBox="0 0 120 150"><circle cx="60" cy="68" r="44" fill="#df752c" stroke="#ad5220" stroke-width="3"/>'+(leaf?'<path d="M58 29 Q59 1 101 5 Q87 34 58 29" fill="#267047"/>':'')+'<text x="60" y="82" font-size="37" text-anchor="middle" fill="#fff1ba">❄</text><text x="60" y="144" text-anchor="middle" font-size="33" fill="#213e35">'+mark+'</text></svg>'}
+function tap(j,k,b){
+ let right=demo?[0,1,1][j]:[1,0,1][j]
+ b.parentNode.nextElementSibling.textContent=k===right?'✓ Получилось! Покажи всем.':'Попробуйте ещё раз вместе.'
+}
+function game(j){
+ let symbols=demo?[['●','◇'],['□','▲'],['<span style="color:#a1272b">●</span>','<span style="color:#1651ae">▲</span>']]:[['⠿','▥'],['● ●','●'],['☾','★']]
+ return '<b>'+(demo?['Где круг?','Где треугольник?','Где синий знак?']:['Где полоски?','Сколько солнышек?','Какой знак под листочком?'])[j]+'</b><div class="row">'+symbols[j].map((x,k)=>'<button class="piece" onclick="tap('+j+','+k+',this)">'+x+'</button>').join('')+'</div><p role="status"></p>'
+}
+function child(){let i=Math.min(2,p-2)
+return '<article>'+face(5)+'<p>Покажите всем вместе. Можно просто указать пальцем. Если '+names[5]+' отдыхает, задание выполнит любой взрослый.</p></article>'+(i<0?'У конвертов свой час. Пока вручите удостоверение.':Array.from({length:i+1},(_,j)=>'<article><small>'+fmt(times[j+2])+' · '+['●','▲','★'][j]+'</small><h2>'+(demo?['Найди круг','Покажи треугольник','Выбери синий знак']:['Две бирки','Два солнца','Рисунок до съёмки'])[j]+'</h2><div class="drawing">'+(demo?['● ◇','□ ▲','<span style="color:#1651ae">▲</span> <span style="color:#a1272b">●</span>'][j]:['⠿　▥',fruit(false,'?')+fruit(false,'?'),fruit(true,'★')+fruit(false,'☾')][j])+'</div><p>'+(demo?'Коснитесь нужного символа вместе.': ['','',''][j])+'</p>'+game(j)+'</article>').reverse().join(''))}
+function voting(){
+let a=state.lock||state.draft||[-1,-1,-1],done=p===6||!!state.lock
+return '<article><small>'+(state.lock?'Подтверждено':p===6?'Время истекло · учтены отмеченные поля':'Личный ответ')+'</small>'+questions.map((v,i)=>'<label>'+v+(done?'<p><b>'+(choices[i][a[i]]||'Нет ответа')+'</b>'+(p===6?' · +'+(answer[i]===a[i]?points[i]:0):'')+'</p>':'<select id="v'+i+'" onchange="pick('+i+',this.value)"><option value="-1">Выберите</option>'+choices[i].map((x,j)=>'<option value="'+j+'" '+(a[i]===j?'selected':'')+'>'+x+'</option>').join('')+'</select><span id="label'+i+'">'+(choices[i][a[i]]||'')+'</span>')+'</label>').join('')+(done?'Покажите карточку за столом.':'<p>После подтверждения изменить выбор нельзя. При истечении времени сохранятся отмеченные пункты.</p><button class="red" id="commit" onclick="commit()" '+(a.includes(-1)?'disabled':'')+'>Подтвердить навсегда</button>')+'</article>'}
+function pick(i,x){if(phase(start)!==5||state.lock)return;state.draft??=[-1,-1,-1];state.draft[i]=+x;$('label'+i).textContent=choices[i][x]||'';$('commit').disabled=state.draft.includes(-1);save(key,state)}
+function commit(){if(phase(start)!==5||state.lock||!state.draft||state.draft.includes(-1))return;state.lock=read(key).lock||state.draft.slice();save(key,state);draw()}
+function score(){return answer.reduce((s,x,i)=>s+(x===(state.lock||state.draft||[])[i]?points[i]:0),0)}
+function draw(){
+let n=Math.max(0,Math.min(p-1,3))
+if(p<0){out.innerHTML='<article class="hero">'+face(r)+'<p>Старт по вашему времени<br><b>'+new Date(start).toLocaleString('ru')+'</b></p><p>Проверьте имя и автоматическое время телефона. Сравните отсчёт со всеми. Разница больше пары секунд? Исправьте часы до игры.</p><button onclick="this.textContent=\'✓ Экран отвечает · готово\'">Проверить экран</button>✓ Материалы загружены<br>'+(state.ok?'✓ Сохранение работает':'Сохраняйте ответ на бумаге')+'</article>';return}
+let labels=['Досье','Улики · '+n,'Хронология','Участники',names[5],'Заметки']
+if(p>=5)labels.push('Обвинение')
+if(p===6)labels.push('Финал')
+let h='<nav>'+labels.map((v,i)=>'<button class="'+(i===tab?'on':'')+'" onclick="go('+i+')">'+v+'</button>').join('')+'</nav>'
+if(tab===0)h+='<article class="hero">'+face(r)+'<hr>'+intro+'<p><b>'+rule+'</b></p></article><article><small>Предыстория</small><p>'+record[0]+'</p><h3>Показания</h3>'+record[1]+'</article><details><summary>Личный секрет</summary>'+record[2]+'</details>'
+if(tab===1)h+=[0,1,2].sort((a,b)=>a<n&&b<n?b-a:a-b).map(j=>j<n?'<article class="new"><small>№ '+(j+1)+' · '+fmt(times[j+2])+'</small><p>'+record[j+3]+'</p><button onclick="go(4)">Вместе · '+names[5]+' '+['●','▲','★'][j]+'</button></article>':'<div class="lock">Закрыто до '+fmt(times[j+2])+'</div>').join('')
+if(tab===2)h+='<article><h2>Лента наблюдений</h2>'+[record[1],...record.slice(3,3+n)].map((s,i)=>'<small>'+['До обсуждения','I','II','III'][i]+'</small><p>'+s+'</p>').join('<hr>')+'</article>'
+if(tab===3)h+='<article><small>Пять версий</small>'+names.slice(0,5).map((_,i)=>face(i)).join('')+'<hr>Свидетель · вне подозрений'+face(5)+'</article>'
+if(tab===4)h+=child()
+if(tab===5)h+='<label>Только на этом устройстве<textarea id="notes" placeholder="Кто что видел?"></textarea></label>'
+if(tab===6&&p>=5)h+=voting()
+if(tab===7&&p===6)h+='<article><span class="stamp">'+score()+' / 10 баллов</span><h2>'+names[r]+' · итог</h2>Сравните суммы вслух. Высший результат побеждает, при равенстве разделите победу.</article>'+voting()+endText.map(([x,y])=>'<article><h2>'+x+'</h2>'+y+'</article>').join('')+face(5)
+out.innerHTML=h
+if(tab===5){$('notes').value=state.note||'';$('notes').oninput=e=>{state.note=e.target.value;save(key,state)}}
+}
+function go(i){if(i>5&&p<i-1)return;tab=i;state.seen??={};state.seen[i]=p;save(key,state);draw()}
+function tick(){
+let next=phase(start);if(p===6&&next<6)return
+if(next!==p){if(p===5){let latest=read(key);state.lock??=latest.lock;state.draft=latest.draft||state.draft}p=next;$('stage').textContent=p<0?'Ожидание':stages[p]
+$('notice').textContent=p<0?'':(['Читайте молча. Затем расскажите свою версию.','Телефоны на стол. Дайте каждому слово. Секрет можно раскрыть.','Новая улика · откройте ● вместе','Новая улика · откройте ▲ вместе','Последняя улика · откройте ★ вместе','Ответьте самостоятельно до конца отсчёта.','Сверьте баллы и прочтите финал вслух.'][p])
+if(p===6){state.finished=true;state.lock??=read(key).lock||state.draft||[-1,-1,-1]}
+save(key,state)
+if(tab!==5||p>=5||p<0){go(p===6?7:p===5?6:p>=2?1:0);window.scrollTo(0,0)}else { $('notes')?.blur(); $('notice').scrollIntoView() }
+}clock(start,p)}
+if(r<0||!/^\d{13}$/.test(q.get('start'))||!/^([a-f0-9]{16})$/.test(id||''))out.textContent='Нужна полная персональная ссылка. Попросите организатора переслать её ещё раз.'
+else{state.role=r;state.ok=save(key,state);tick();setInterval(tick,400);for(const e of ['pageshow','focus','storage','visibilitychange'])(e==='visibilitychange'?document:window).addEventListener(e,()=>{let other=read(key);if(other.lock&&!state.lock){state.lock=other.lock;draw()}tick()})}
+if(r===0)portraitControl()
+</script></body></html>
